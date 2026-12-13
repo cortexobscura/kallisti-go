@@ -1,0 +1,6 @@
+/bin/
+*.test
+coverage.out
+.env
+go.work
+go.work.sum
