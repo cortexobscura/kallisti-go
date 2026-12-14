@@ -8,7 +8,7 @@ Read text channels, post messages and replies, manage reactions, and follow live
 Use a dedicated registered account on a Kallisti server with built-in Mumble. Join once, then create a personal access token under Settings → Account → Access tokens. Leave posting disabled for a reader. Grant the account access only to the channels it needs.
 
 ```sh
-go get github.com/cortexobscura/kallisti-go@main
+go get github.com/cortexobscura/kallisti-go@v0.1.0
 ```
 
 Supply the token at runtime through a secret manager. The example reads KALLISTI_TOKEN from its environment. The client itself reads no environment variables.
@@ -81,7 +81,7 @@ Voice, file uploads and private-message operations are outside the current clien
 
 - `make check` runs formatting checks, vet, golangci-lint v2, tests with coverage, race tests and build. Tests use ephemeral local HTTP servers and synthetic credentials.
 - `make audit` runs govulncheck against the vulnerability database. CI pins the tool versions.
-- `make contract SERVER=/path/to/kallisti/server` uses Python 3, a temporary Go workspace and a test overlay to exercise the upstream sidecar handler on loopback. Use a Go toolchain that supports the server module. The test uses upstream test accounts and storage, without a deployed server or personal credentials. It depends on upstream test helpers and was checked against commit c52d1c80.
+- `make contract SERVER=/path/to/kallisti/server` uses Python 3, a temporary Go workspace and a test overlay to exercise the upstream sidecar handler on loopback. Use a Go toolchain that supports the server module. The test uses upstream test accounts and storage, without a deployed server or personal credentials. CI runs this test on pushes and pull requests against the pinned [server revision](https://github.com/kallisti-chat/kallisti/commit/c52d1c80e15e38c6c28e8d96c4356aef4c663026). When updating the pin, check the upstream test helpers as well as the API.
 - `go doc -all .` prints the public API.
 
 Released under the [Unlicense](LICENSE).
